@@ -1,0 +1,5 @@
+body { margin:0; font-family:'Segoe UI',sans-serif; background:#f8fafc; color:#0f172a; }
+header { background:#dd0031; color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; }
+footer { background:#1e293b; color:#cbd5e1; text-align:center; padding:12px; margin-top:28px; font-size:.85rem; }
+.container { max-width:1000px; margin:0 auto; padding:24px; }
+.card { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:16px; margin-bottom:14px; }

@@ -1,0 +1,20 @@
+# Node / React / Angular
+node_modules/
+dist/
+.angular/
+.vite/
+*.log
+
+# Java / Maven
+target/
+*.class
+.mvn/
+*.jar
+
+# IDE / OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

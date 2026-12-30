@@ -1,0 +1,37 @@
+CREATE DATABASE IF NOT EXISTS wtn_student_db;
+CREATE DATABASE IF NOT EXISTS wtn_course_db;
+CREATE DATABASE IF NOT EXISTS wtn_marks_db;
+
+USE wtn_student_db;
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(60) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('ADMIN','FACULTY','STUDENT') NOT NULL
+);
+CREATE TABLE IF NOT EXISTS students (
+    student_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    student_name VARCHAR(100) NOT NULL,
+    department VARCHAR(50) NOT NULL,
+    email VARCHAR(120) UNIQUE NOT NULL,
+    enrolled_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+USE wtn_course_db;
+CREATE TABLE IF NOT EXISTS courses (
+    course_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    code VARCHAR(20) UNIQUE NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    credits INT NOT NULL,
+    faculty VARCHAR(100)
+);
+
+USE wtn_marks_db;
+CREATE TABLE IF NOT EXISTS marks (
+    mark_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    student_id BIGINT NOT NULL,
+    course_id BIGINT NOT NULL,
+    score DOUBLE NOT NULL CHECK (score BETWEEN 0 AND 100),
+    grade VARCHAR(5),
+    recorded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

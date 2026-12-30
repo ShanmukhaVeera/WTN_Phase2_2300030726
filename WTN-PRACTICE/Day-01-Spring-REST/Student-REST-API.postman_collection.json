@@ -1,0 +1,63 @@
+{
+  "info": {
+    "name": "Day 01 - Student REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET All Students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "GET Student By ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/101"
+      }
+    },
+    {
+      "name": "POST Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Sneha Reddy\",\n  \"department\": \"CSE\",\n  \"email\": \"sneha.reddy@wtn.edu\",\n  \"marks\": 95.0\n}"
+        },
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "PUT Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Rohan Verma\",\n  \"department\": \"CSE\",\n  \"email\": \"rohan.v@wtn.edu\",\n  \"marks\": 84.5\n}"
+        },
+        "url": "http://localhost:8080/students/103"
+      }
+    },
+    {
+      "name": "DELETE Student",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/students/102"
+      }
+    }
+  ]
+}
