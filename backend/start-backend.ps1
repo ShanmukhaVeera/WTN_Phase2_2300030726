@@ -1,8 +1,7 @@
 # Starts all 9 Spring Boot microservices in separate PowerShell windows in dependency order.
 $ErrorActionPreference = "Stop"
 
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$backend = Join-Path $root "backend"
+$backend = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 $mvnCmd = Get-Command mvn -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source
 if (-not $mvnCmd) {

@@ -1,0 +1,12 @@
+# Node / Frontend
+node_modules/
+dist/
+.env.local
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

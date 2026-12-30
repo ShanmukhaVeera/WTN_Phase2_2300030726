@@ -1,7 +1,7 @@
 # Starts the EstateHub React + Vite frontend on http://localhost:5173
 $ErrorActionPreference = "Stop"
 
-$frontend = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) "frontend"
+$frontend = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $frontend
 
 if (-not (Test-Path (Join-Path $frontend "node_modules"))) {

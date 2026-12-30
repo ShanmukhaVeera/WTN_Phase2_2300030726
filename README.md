@@ -87,6 +87,31 @@ MySQL     MySQL     MySQL          MySQL          MySQL          MySQL          
 
 ---
 
+## Repository Structure
+
+```
+.
+├── backend/                  # Spring Boot microservices, Docker infra, tests & scripts
+│   ├── docker-compose.yml    # MySQL 8.0, Apache Kafka 3.8 (KRaft), Kafka UI
+│   ├── infra/mysql/init.sql  # Auto-creates all 7 microservice databases
+│   ├── start-backend.ps1     # Starts all 9 microservices in order
+│   ├── pom.xml               # Maven parent reactor
+│   ├── discovery-server/     # Eureka Server (8761)
+│   ├── api-gateway/          # Spring Cloud Gateway + JWT filter (8088)
+│   ├── auth-service/         # Auth, JWT, BCrypt (8089)
+│   ├── user-service/         # Profiles & agent verification (8082)
+│   ├── property-service/     # Listings, image upload, transactions (8083)
+│   ├── search-service/       # Search & filtering (8084)
+│   ├── enquiry-service/      # Enquiries & replies (8085)
+│   ├── visit-service/        # Site visit scheduling (8086)
+│   └── notification-service/ # Kafka consumers & notifications (8087)
+├── frontend/                 # React 18 + Vite UI & start script
+│   └── start-frontend.ps1    # Installs deps (if needed) and runs Vite dev server
+└── README.md
+```
+
+---
+
 ## Quick Start Guide
 
 ### Prerequisites
@@ -97,9 +122,10 @@ MySQL     MySQL     MySQL          MySQL          MySQL          MySQL          
 
 ### 1. Start Infrastructure (MySQL + Kafka + Kafka UI)
 ```powershell
+cd backend
 docker compose up -d
 ```
-- MySQL runs on `localhost:3306` (`root` / `root`) and auto-creates all 7 databases from `infra/mysql/init.sql`.
+- MySQL runs on `localhost:3306` (`root` / `root`) and auto-creates all 7 databases from `backend/infra/mysql/init.sql`.
 - Kafka (KRaft) runs on `localhost:9092`.
 - Kafka UI runs on [http://localhost:8090](http://localhost:8090).
 
@@ -121,18 +147,19 @@ Unit test suites cover all 7 business microservices:
 ### 3. Start Backend Microservices
 Either run the helper script (opens one terminal window per service in startup order):
 ```powershell
+cd backend
 .\start-backend.ps1
 ```
 Or start services individually using `mvn -pl <module> spring-boot:run`:
 1. `discovery-server` (8761)
-2. `api-gateway` (8080)
-3. `auth-service` (8081), `user-service` (8082), `property-service` (8083), `search-service` (8084), `enquiry-service` (8085), `visit-service` (8086), `notification-service` (8087)
+2. `api-gateway` (8088)
+3. `auth-service` (8089), `user-service` (8082), `property-service` (8083), `search-service` (8084), `enquiry-service` (8085), `visit-service` (8086), `notification-service` (8087)
 
 ### 4. Start React Frontend
 ```powershell
+cd frontend
 .\start-frontend.ps1
 # or manually:
-cd frontend
 npm install
 npm run dev
 ```
