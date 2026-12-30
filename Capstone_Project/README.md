@@ -90,7 +90,7 @@ MySQL     MySQL     MySQL          MySQL          MySQL          MySQL          
 ## Repository Structure
 
 ```
-.
+Capstone_Project/
 ├── backend/                  # Spring Boot microservices, Docker infra, tests & scripts
 │   ├── docker-compose.yml    # MySQL 8.0, Apache Kafka 3.8 (KRaft), Kafka UI
 │   ├── infra/mysql/init.sql  # Auto-creates all 7 microservice databases
@@ -122,16 +122,16 @@ MySQL     MySQL     MySQL          MySQL          MySQL          MySQL          
 
 ### 1. Start Infrastructure (MySQL + Kafka + Kafka UI)
 ```powershell
-cd backend
+cd Capstone_Project\backend
 docker compose up -d
 ```
-- MySQL runs on `localhost:3306` (`root` / `root`) and auto-creates all 7 databases from `backend/infra/mysql/init.sql`.
+- MySQL runs on `localhost:3306` (`root` / `root`) and auto-creates all 7 databases from `Capstone_Project/backend/infra/mysql/init.sql`.
 - Kafka (KRaft) runs on `localhost:9092`.
 - Kafka UI runs on [http://localhost:8090](http://localhost:8090).
 
 ### 2. Run Backend Unit Tests (JUnit 5 + Mockito)
 ```powershell
-cd backend
+cd Capstone_Project\backend
 mvn test
 ```
 
@@ -147,7 +147,7 @@ Unit test suites cover all 7 business microservices:
 ### 3. Start Backend Microservices
 Either run the helper script (opens one terminal window per service in startup order):
 ```powershell
-cd backend
+cd Capstone_Project\backend
 .\start-backend.ps1
 ```
 Or start services individually using `mvn -pl <module> spring-boot:run`:
@@ -157,7 +157,7 @@ Or start services individually using `mvn -pl <module> spring-boot:run`:
 
 ### 4. Start React Frontend
 ```powershell
-cd frontend
+cd Capstone_Project\frontend
 .\start-frontend.ps1
 # or manually:
 npm install
